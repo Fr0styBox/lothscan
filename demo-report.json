@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "tool": "LOTHSCAN",
+  "url": "https://example.invalid/",
+  "http_status": 200,
+  "redirects": 0,
+  "final_response_header_ms": 42.0,
+  "final_response_elapsed_ms": 45.0,
+  "body_bytes_read": 234,
+  "body_truncated": false,
+  "counts": {
+    "pass": 14,
+    "review": 3,
+    "unknown": 0
+  },
+  "checks": [
+    {
+      "category": "Security",
+      "check": "HTTPS",
+      "state": "pass",
+      "detail": "TLS certificate validated by the transport."
+    },
+    {
+      "category": "Security",
+      "check": "Content Security Policy",
+      "state": "pass",
+      "detail": "Header present; policy strength not assessed."
+    },
+    {
+      "category": "Security",
+      "check": "Referrer Policy",
+      "state": "pass",
+      "detail": "Header present; policy strength not assessed."
+    },
+    {
+      "category": "Security",
+      "check": "Permissions Policy",
+      "state": "review",
+      "detail": "Consider a policy suited to the site."
+    },
+    {
+      "category": "Security",
+      "check": "MIME sniffing",
+      "state": "pass",
+      "detail": "nosniff present."
+    },
+    {
+      "category": "Security",
+      "check": "HSTS",
+      "state": "pass",
+      "detail": "Positive max-age present."
+    },
+    {
+      "category": "Security",
+      "check": "Frame embedding policy",
+      "state": "pass",
+      "detail": "Embedding policy declared; effectiveness not assessed."
+    },
+    {
+      "category": "Delivery",
+      "check": "HTTP status",
+      "state": "pass",
+      "detail": "Successful HTTP response."
+    },
+    {
+      "category": "Delivery",
+      "check": "Bounded body",
+      "state": "pass",
+      "detail": "Body fit within the reading limit."
+    },
+    {
+      "category": "SEO",
+      "check": "Page title",
+      "state": "pass",
+      "detail": "Nonempty title found."
+    },
+    {
+      "category": "SEO",
+      "check": "Meta description",
+      "state": "pass",
+      "detail": "Description present."
+    },
+    {
+      "category": "SEO",
+      "check": "Canonical link",
+      "state": "review",
+      "detail": "Consider a canonical URL when appropriate."
+    },
+    {
+      "category": "SEO",
+      "check": "Indexing directive",
+      "state": "pass",
+      "detail": "No generic noindex/none detected."
+    },
+    {
+      "category": "Accessibility",
+      "check": "Document language",
+      "state": "pass",
+      "detail": "Language declared; value not validated."
+    },
+    {
+      "category": "Accessibility",
+      "check": "Primary heading",
+      "state": "pass",
+      "detail": "One H1 found."
+    },
+    {
+      "category": "Accessibility",
+      "check": "Image alt attributes",
+      "state": "review",
+      "detail": "1 of 1 observed images lack alt."
+    },
+    {
+      "category": "Accessibility",
+      "check": "Viewport",
+      "state": "pass",
+      "detail": "Viewport declaration present."
+    }
+  ],
+  "limitations": "One bounded HTTP response; observations are not a security audit, search ranking, full accessibility test, or browser performance benchmark.",
+  "demo": true
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lothscan"
+version = "0.1.0"
+description = "Passive, dependency-free website quality checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "LOTHLAND"}]
+keywords = ["seo", "accessibility", "http", "website-quality"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+
+[project.scripts]
+lothscan = "lothscan.cli:main"
+
+[tool.setuptools]
+packages = ["lothscan"]
