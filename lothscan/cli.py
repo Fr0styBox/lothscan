@@ -45,7 +45,27 @@ def render_html(r):
     .card{{padding:18px;background:white;border:1px solid #dce4ed;border-radius:12px}} small{{font-weight:700;color:#546479}} strong{{display:block;font-size:32px}}
     .table{{overflow:auto;background:white;border-radius:12px;border:1px solid #dce4ed}} table{{border-collapse:collapse;width:100%}} th,td{{padding:12px 14px;text-align:left;border-bottom:1px solid #e1e7ef;vertical-align:top}} th{{background:#e6edf5}}
     span{{font-size:12px;font-weight:700;white-space:nowrap;border-radius:20px;padding:5px 8px}} .pass{{background:#dcfce7;color:#14532d}} .review{{background:#fef3c7;color:#78350f}} .unknown{{background:#e2e8f0;color:#334155}} footer{{color:#546479;margin-top:18px}}
-    @media(max-width:480px){{main{{padding:12px}}header{{padding:20px}}.card{{padding:10px}} th,td{{padding:9px}}}}</style></head>
+    @media(max-width:480px){{main{{padding:12px}}header{{padding:20px}}.card{{padding:10px}} th,td{{padding:9px}}}}
+    @media print{{
+      @page{{margin:14mm}}
+      body{{font-size:10pt;line-height:1.35}}
+      main{{max-width:none;padding:0}}
+      header,.grid,tr,footer{{break-inside:avoid}}
+      header,.grid,thead{{break-after:avoid}}
+      header{{padding:0}}
+      h1{{font-size:18pt}}
+      .grid{{margin:10pt 0;gap:6pt}}
+      .card{{padding:6pt}}
+      strong{{font-size:14pt}}
+      .table{{overflow:visible;border:0}}
+      table{{table-layout:fixed}}
+      thead{{display:table-header-group}}
+      th,td{{padding:5pt;overflow-wrap:anywhere;border:1px solid #777}}
+      th:first-child{{width:18%}} th:nth-child(2){{width:24%}} th:nth-child(3){{width:16%}}
+      span{{padding:0;white-space:normal;font-size:9pt}}
+      body,header,.brand,.url,.card,small,.table,th,.pass,.review,.unknown,footer{{color:black;background:white;border-radius:0}}
+    }}
+    </style></head>
     <body><main><header><div class="brand">LOTHSCAN / v{esc(__version__)}</div><h1>Website quality report</h1><div>{esc(label)}</div><p class="url">{esc(r["url"])}</p><div>HTTP {esc(r["http_status"])} · Final headers {esc(r["final_response_header_ms"])} ms · {esc(r["body_bytes_read"])} bytes read</div></header>
     <div class="grid">{cards}</div><div class="table"><table><thead><tr><th scope="col">Area</th><th scope="col">Check</th><th scope="col">State</th><th scope="col">Observation</th></tr></thead><tbody>{"".join(items)}</tbody></table></div><footer>{esc(r["limitations"])}</footer></main></body></html>"""
 
