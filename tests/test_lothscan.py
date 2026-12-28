@@ -111,6 +111,37 @@ class AuditTests(unittest.TestCase):
         s=self.states(p)
         self.assertEqual(s["Indexing directive"],"review")
         self.assertEqual(s["Image alt attributes"],"pass")
+    def test_unknown_charset_does_not_report_missing_html(self):
+        p = fixture()
+        p.headers = [("Content-Type", "text/html; charset=x-unsupported-test")]
+        p.body = b"<title>Present</title><img src='photo.png'>"
+        checks = {c["check"]: c for c in audit(p)["checks"]}
+        for name in ("Page title", "Image alt attributes"):
+            with self.subTest(name=name):
+                self.assertEqual(checks[name]["state"], "unknown")
+                self.assertIn("HTML unavailable", checks[name]["detail"])
+        self.assertEqual(checks["HTTP status"]["state"], "pass")
+
+    def test_duplicate_metadata_considers_both_values_in_either_order(self):
+        p = fixture()
+        first = b"<meta name=description content=''><meta name=robots content=index>"
+        second = b"<meta name=description content=Summary><meta name=robots content=noindex>"
+        for body in (first + second, second + first):
+            with self.subTest(body=body):
+                p.body = body
+                checks = {c["check"]: c for c in audit(p)["checks"]}
+                self.assertEqual(checks["Meta description"]["state"], "pass")
+                self.assertEqual(checks["Meta description"]["detail"], "Description present.")
+                self.assertEqual(checks["Indexing directive"]["state"], "review")
+                self.assertIn("Noindex/none declared", checks["Indexing directive"]["detail"])
+
+    def test_empty_alt_is_declared_even_beside_an_image_missing_alt(self):
+        p = fixture()
+        p.body = b"<img src='decoration.png' alt=''><img src='map.png'>"
+        check = next(c for c in audit(p)["checks"] if c["check"] == "Image alt attributes")
+        self.assertEqual(check["state"], "review")
+        self.assertEqual(check["detail"], "1 of 2 observed images lack alt.")
+
     def test_truncated(self):
         p=fixture();p.truncated=True
         self.assertEqual(self.states(p)["Page title"],"unknown")
