@@ -158,6 +158,21 @@ class AuditTests(unittest.TestCase):
     def test_hsts_zero(self):
         p=fixture();p.headers=[("Strict-Transport-Security","max-age=0")]
         self.assertEqual(self.states(p)["HSTS"],"review")
+    def test_print_report_keeps_text_and_embedded_styles(self):
+        report = audit(fixture())
+        report["checks"][0]["detail"] = "<script>unsafe</script>" + "x" * 200
+        result = render_html(report)
+        self.assertIn("@media print", result)
+        rules = result.split("@media print", 1)[1].split("</style>", 1)[0]
+        self.assertIn("table-header-group", rules)
+        self.assertIn("break-inside:avoid", rules)
+        self.assertIn("overflow-wrap:anywhere", rules)
+        self.assertIn("overflow:visible", rules)
+        self.assertIn("&lt;script&gt;unsafe&lt;/script&gt;", result)
+        self.assertNotRegex(result, r"<(?:script|link|img)\b|@import|url\(")
+        for check in report["checks"]:
+            self.assertIn(">" + check["state"].upper() + "</span>", result)
+
     def test_html_escaping(self):
         r=audit(fixture());r["url"]="<script>alert(1)</script>"
         result=render_html(r)
