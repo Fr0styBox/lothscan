@@ -6,15 +6,48 @@ Check public HTML delivery, security header signals, search metadata and basic a
 
 ## Get started
 
-Requires Python 3.10+. From the repository root:
+Requires Python 3.10+. Open a terminal in the checkout root: the directory
+containing `pyproject.toml`, `README.md`, and the `lothscan` directory. The
+demo needs no installation or network connection and uses invented HTML and
+simulated response timings.
+
+On Linux (CLI commands verified; opening the browser is untested):
 
 ```sh
+python3 --version
 python3 -m lothscan --demo
 python3 -m lothscan --demo --format html --output report.html
-python3 -m lothscan https://example.com/ --format json
+xdg-open report.html
 ```
 
-The offline demo uses invented HTML and simulated response timings. Open the generated HTML in your browser for a self-contained report. Scan only sites you own or are authorized to assess; replace the example URL with yours. Optional installation from a local checkout: `python3 -m pip install .` then use `lothscan`.
+On macOS (untested):
+
+```sh
+python3 --version
+python3 -m lothscan --demo
+python3 -m lothscan --demo --format html --output report.html
+open report.html
+```
+
+On Windows, in PowerShell (untested):
+
+```powershell
+py -3 --version
+py -3 -m lothscan --demo
+py -3 -m lothscan --demo --format html --output report.html
+Start-Process report.html
+```
+
+Use a Python version of 3.10 or newer. The last command asks the operating
+system to open the self-contained report in its default browser; graphical
+opening has not been tested. The output command creates a new file and will
+not overwrite an existing `report.html`; choose another name or move the old
+file before running it again.
+
+To inspect a site, scan only sites you own or are authorized to assess:
+`python3 -m lothscan https://example.com/ --format json` (replace the example
+URL with yours). Optional installation from a local checkout: `python3 -m pip
+install .` then use `lothscan`.
 
 ## What it checks
 
