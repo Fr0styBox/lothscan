@@ -59,8 +59,12 @@ Run from the checkout root (Python 3.10+):
 
 ```sh
 python3 -m unittest discover -s tests
-python3 -m lothscan --demo --format json --output demo-report.json
+python3 -m lothscan --demo --format json
 ```
+
+The checked-in `demo-report.json` is the output of the offline demo command.
+LOTHSCAN refuses to overwrite an existing output file, so remove the old file
+or use `--output` with a new name to write another copy.
 
 Results on Linux, Python 3.12: 31 tests passed, and the demo printed
 `14 pass / 3 review / 0 unknown` with `HTTP 200 | headers 42.0 ms | 234 B`.
